@@ -1,49 +1,47 @@
-# 🌿 NavNest — Building a Gamified Focus Sanctuary & Universal Study Companion in Flutter
+﻿🚀 Excited to share what I've been building: NavNest 🌿 — A Gamified Focus Sanctuary & Smart Study Companion built with Flutter!
 
-🚀 **Excited to share what I've been building: NavNest 🌿 — A Gamified Focus Sanctuary & Smart Study Companion built with Flutter!**
+Staying consistent with intense study goals, university courses, or competitive exams shouldn’t feel like an uphill battle against digital distractions. Most timer apps are rigid stopwatches or basic checklists that fail to sustain long-term student consistency.
 
-Staying consistent with intense study goals, competitive exams, or self-directed learning shouldn’t feel like an uphill battle fighting constant digital distractions. Most timer apps are either rigid stopwatches or generic checklists that fail to sustain long-term student consistency.
-
-I built **NavNest** to turn daily focus into an immersive, dopamine-positive journey where every focused minute blooms into a living, interactive ecosystem.
+I built NavNest to turn daily study blocks into an immersive journey where every focused minute blooms into a living, interactive ecosystem.
 
 ---
 
 ### ✨ Key Features & Engineering Highlights:
 
-🌲 **NavBloom 3D Sanctuary:**
-- Custom isometric rendering engine with procedural tree placement across distinct biomes (Whispering Meadow, Pine Ridge, Sakura Glen, Oak Highlands).
-- Every completed Pomodoro session plants a real species (Cherry Blossom, Ancient Oak, Golden Ginkgo) that matures across 5 dynamic biological stages.
-- Ambient audio synthesis with real-time audio ducking (Rain Ambience, Forest Rustle).
+🌲 NavBloom 3D Sanctuary:
+• Custom isometric rendering engine with procedural tree placement across distinct biomes.
+• Completed Pomodoro sessions plant real botanical species that mature through 5 biological stages.
+• Procedural ambient audio synthesis with real-time ducking (Rain, Forest).
 
-🛡️ **Study Shield & Distraction Control (Android Accessibility Service):**
-- Built an active background service that monitors and shields distracting apps (Instagram, YouTube, Snapchat) during study blocks.
-- **Strict Mode Enforcement:** Prevents snoozing or bypassing until the study session completes. If an attempt is made to open a restricted app, a custom distraction overlay gently redirects the student back to focus.
+🛡️ Study Shield & Distraction Control (Android Accessibility Service):
+• Background accessibility service monitoring and shielding distracting apps (Instagram, YouTube, etc.) during study blocks.
+• Strict Mode: Prevents bypassing or snoozing. When a blacklisted app is opened, a custom overlay redirects the user back to focus.
 
-🤝 **Private 1-to-1 Shared Space:**
-- Real-time accountability partner pairing via invite codes.
-- Live study status indicators (*"Ananya is studying Science"*), shared tree grove stats, and motivational cheer reactions.
+🤝 Private 1-to-1 Shared Space:
+• Real-time accountability partner pairing via invite codes.
+• Live study status ("Ananya is studying Science"), shared tree grove stats, and motivational reactions.
 
-📚 **Universal Syllabus Tracker & Smart Planner:**
-- Universal curriculum engine designed for any learning path: easily track university subjects, competitive exams (JEE, NEET, UPSC), or custom goals (comes with pre-configured starter curriculum templates out of the box!).
-- Smart timetable scheduler tracking planned vs. actual minutes to eliminate planning fatigue.
+📚 Universal Syllabus Tracker & Adaptive Planner:
+• Universal curriculum engine to track any learning path: college subjects, competitive exams (JEE, NEET, UPSC), or custom goals (plus ready starter templates).
+• Adaptive scheduling tracking planned vs. actual minutes to eliminate planning fatigue.
 
-📊 **Deep Study Analytics:**
-- Weekly focus trend distribution, subject percentage breakdowns, streak milestones, and offline SQLite caching with resilient cloud sync queues.
+📊 Deep Study Analytics:
+• Weekly focus trends, subject distributions, streak milestones, and offline SQLite caching with cloud sync queues.
 
 ---
 
 ### 🛠️ Tech Stack & Architecture:
-- **Framework:** Flutter & Dart (Clean Architecture, Feature-First modular structure)
-- **State Management:** Provider / ChangeNotifier with decoupled service layers
-- **Local Persistence:** SQLite (sqflite) with resilient multi-table database migrations & isolated demo sandbox
-- **Native Android:** Kotlin AccessibilityService (`AppBlockerAccessibilityService`) & Foreground Services for reliable timer countdowns
-- **Testing:** 103/103 passing unit, widget, and integration tests with 0 analyzer issues
+• Framework: Flutter & Dart (Clean Architecture, Feature-First modular structure)
+• State Management: Provider / ChangeNotifier with decoupled service layers
+• Database: SQLite (sqflite) with multi-table migrations & isolated demo sandbox
+• Native Android: Kotlin AccessibilityService & Foreground Services for reliable timers
+• Quality: 103/103 passing unit, widget & integration tests with 0 analyzer issues
 
 ---
 
-💡 **Feedback is welcome!** Check out the project screenshots below and let me know your thoughts in the comments.
+💡 Check out the project screenshots below and let me know your thoughts!
 
-🔗 **GitHub Repo:** https://github.com/aryaprasad2501/NavNest  
-📦 **Release APK:** Available in the repo release assets (v1.2.0)
+🔗 GitHub: https://github.com/aryaprasad2501/NavNest
+📦 Release APK available on GitHub Releases.
 
-#Flutter #MobileDevelopment #Dart #AndroidDev #EdTech #Gamification #CleanArchitecture #ProductDesign #OpenSource #SoftwareEngineering
+#Flutter #MobileDevelopment #Dart #AndroidDev #EdTech #Gamification #CleanArchitecture #OpenSource #SoftwareEngineering
