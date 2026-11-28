@@ -1,35 +1,31 @@
-# 🌿 NavNest — Building a Gamified Focus Sanctuary & CBSE Study Companion in Flutter
-
-*Ready-to-copy LinkedIn post draft:*
-
----
+# 🌿 NavNest — Building a Gamified Focus Sanctuary & Universal Study Companion in Flutter
 
 🚀 **Excited to share what I've been building: NavNest 🌿 — A Gamified Focus Sanctuary & Smart Study Companion built with Flutter!**
 
-Preparing for high-stakes board exams (like CBSE Class 10) shouldn’t feel like a lonely uphill battle fighting digital distractions. Most study timer apps are either rigid stopwatches or generic checklists that fail to sustain long-term student consistency.
+Staying consistent with intense study goals, competitive exams, or self-directed learning shouldn’t feel like an uphill battle fighting constant digital distractions. Most timer apps are either rigid stopwatches or generic checklists that fail to sustain long-term student consistency.
 
-I designed **NavNest** to turn study sessions into an immersive, dopamine-positive journey where every focused minute blooms into a living, interactive ecosystem.
+I built **NavNest** to turn daily focus into an immersive, dopamine-positive journey where every focused minute blooms into a living, interactive ecosystem.
 
 ---
 
 ### ✨ Key Features & Engineering Highlights:
 
 🌲 **NavBloom 3D Sanctuary:**
-- Custom isometric rendering engine with procedural tree placement across distinct sectors (Whispering Meadow, Pine Ridge, Sakura Glen, Oak Highlands).
+- Custom isometric rendering engine with procedural tree placement across distinct biomes (Whispering Meadow, Pine Ridge, Sakura Glen, Oak Highlands).
 - Every completed Pomodoro session plants a real species (Cherry Blossom, Ancient Oak, Golden Ginkgo) that matures across 5 dynamic biological stages.
 - Ambient audio synthesis with real-time audio ducking (Rain Ambience, Forest Rustle).
 
 🛡️ **Study Shield & Distraction Control (Android Accessibility Service):**
 - Built an active background service that monitors and shields distracting apps (Instagram, YouTube, Snapchat) during study blocks.
-- **Strict Mode Enforcement:** Prevents snoozing or bypassing until the study session completes. If a student attempts to open a blacklisted app, a custom distraction overlay gently redirects them back to focus.
+- **Strict Mode Enforcement:** Prevents snoozing or bypassing until the study session completes. If an attempt is made to open a restricted app, a custom distraction overlay gently redirects the student back to focus.
 
 🤝 **Private 1-to-1 Shared Space:**
 - Real-time accountability partner pairing via invite codes.
-- Live study status indicators (*"Ananya is studying Science: Acids, Bases and Salts"*), shared tree grove stats, and motivational cheer reactions.
+- Live study status indicators (*"Ananya is studying Science"*), shared tree grove stats, and motivational cheer reactions.
 
-📚 **CBSE Class 10 Board 2027 Syllabus & Smart Planner:**
-- Pre-loaded official 6-subject CBSE curriculum with granular chapter-by-chapter tracking.
-- Smart auto-conflict scheduling that creates realistic study timetables, tracking planned vs. actual minutes.
+📚 **Universal Syllabus Tracker & Smart Planner:**
+- Universal curriculum engine designed for any learning path: easily track university subjects, competitive exams (JEE, NEET, UPSC), or custom goals (comes with pre-configured starter curriculum templates out of the box!).
+- Smart timetable scheduler tracking planned vs. actual minutes to eliminate planning fatigue.
 
 📊 **Deep Study Analytics:**
 - Weekly focus trend distribution, subject percentage breakdowns, streak milestones, and offline SQLite caching with resilient cloud sync queues.
@@ -48,6 +44,6 @@ I designed **NavNest** to turn study sessions into an immersive, dopamine-positi
 💡 **Feedback is welcome!** Check out the project screenshots below and let me know your thoughts in the comments.
 
 🔗 **GitHub Repo:** https://github.com/aryaprasad2501/NavNest  
-📦 **Release APK:** Available on GitHub Releases (v1.2.0)
+📦 **Release APK:** Available in the repo release assets (v1.2.0)
 
 #Flutter #MobileDevelopment #Dart #AndroidDev #EdTech #Gamification #CleanArchitecture #ProductDesign #OpenSource #SoftwareEngineering
