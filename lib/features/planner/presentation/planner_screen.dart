@@ -12,12 +12,19 @@ import 'providers/planner_provider.dart';
 import 'widgets/exam_editor_sheet.dart';
 import 'widgets/task_editor_sheet.dart';
 
+typedef StartFocusCallback = void Function({
+  String? subject,
+  String? chapter,
+  String? subtopic,
+  String? linkedTaskId,
+});
+
 class PlannerScreen extends StatefulWidget {
-  final VoidCallback onStartFocus;
+  final StartFocusCallback? onStartFocus;
 
   const PlannerScreen({
     super.key,
-    required this.onStartFocus,
+    this.onStartFocus,
   });
 
   @override
@@ -549,7 +556,14 @@ class _PlannerScreenState extends State<PlannerScreen> {
               IconButton(
                 icon: const Icon(Icons.play_circle_fill_rounded, color: AppColors.sageGreen, size: 28),
                 tooltip: 'Start Focus Timer',
-                onPressed: widget.onStartFocus,
+                onPressed: () {
+                  widget.onStartFocus?.call(
+                    subject: task.subjectName,
+                    chapter: task.chapterId ?? task.title,
+                    subtopic: task.title,
+                    linkedTaskId: task.id,
+                  );
+                },
               )
             else
               IconButton(

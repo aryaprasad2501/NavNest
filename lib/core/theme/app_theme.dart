@@ -139,6 +139,21 @@ class AppTheme {
           borderRadius: AppRadius.roundedM,
         ),
       ),
+      listTileTheme: const ListTileThemeData(
+        textColor: AppColors.textPrimary,
+        iconColor: AppColors.deepForest,
+        titleTextStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+        subtitleTextStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.textMuted),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.iOS: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.windows: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.macOS: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.linux: _SmoothPageTransitionsBuilder(),
+        },
+      ),
     );
   }
 
@@ -283,6 +298,75 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.roundedM,
+        ),
+      ),
+      listTileTheme: const ListTileThemeData(
+        textColor: AppColors.darkTextPrimary,
+        iconColor: AppColors.sageLight,
+        titleTextStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.darkTextPrimary),
+        subtitleTextStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.darkTextMuted),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.iOS: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.windows: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.macOS: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.linux: _SmoothPageTransitionsBuilder(),
+        },
+      ),
+    );
+  }
+}
+
+/// Seamless, silky-smooth horizontal slide and fade transition for push and pop navigation
+class _SmoothPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _SmoothPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final curvedAnimation = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+
+    final secondaryCurved = CurvedAnimation(
+      parent: secondaryAnimation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+
+    final slideIn = Tween<Offset>(
+      begin: const Offset(0.06, 0.0),
+      end: Offset.zero,
+    ).animate(curvedAnimation);
+
+    final fadeIn = Tween<double>(begin: 0.0, end: 1.0).animate(curvedAnimation);
+
+    final slideOut = Tween<Offset>(
+      begin: Offset.zero,
+      end: const Offset(-0.03, 0.0),
+    ).animate(secondaryCurved);
+
+    final fadeOut = Tween<double>(begin: 1.0, end: 0.90).animate(secondaryCurved);
+
+    return SlideTransition(
+      position: slideOut,
+      child: FadeTransition(
+        opacity: fadeOut,
+        child: SlideTransition(
+          position: slideIn,
+          child: FadeTransition(
+            opacity: fadeIn,
+            child: child,
+          ),
         ),
       ),
     );

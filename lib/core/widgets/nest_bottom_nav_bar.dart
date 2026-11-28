@@ -83,8 +83,11 @@ class NestBottomNavBar extends StatelessWidget {
     final selectedIconColor = isDark ? AppColors.sageLight : AppColors.deepForest;
     final unselectedColor = isDark ? AppColors.darkTextMuted : AppColors.textMuted;
     final selectedBg = isDark
-        ? AppColors.forestEmerald.withValues(alpha: 0.25)
+        ? AppColors.forestEmerald.withValues(alpha: 0.28)
         : AppColors.sageTint;
+    final selectedBorder = isDark
+        ? AppColors.sageLight.withValues(alpha: 0.32)
+        : AppColors.sageBorder.withValues(alpha: 0.55);
 
     return Expanded(
       child: GestureDetector(
@@ -94,23 +97,32 @@ class NestBottomNavBar extends StatelessWidget {
           onTap(index);
         },
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeInOut,
-          padding: const EdgeInsets.symmetric(vertical: 6.0),
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeInOutCubic,
+          padding: const EdgeInsets.symmetric(vertical: 4.0),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 4.0),
-                decoration: BoxDecoration(
-                  color: isSelected ? selectedBg : Colors.transparent,
-                  borderRadius: AppRadius.roundedFull,
-                ),
-                child: Icon(
-                  icon,
-                  size: 22,
-                  color: isSelected ? selectedIconColor : unselectedColor,
+              AnimatedScale(
+                scale: isSelected ? 1.06 : 1.0,
+                duration: const Duration(milliseconds: 240),
+                curve: Curves.easeOutBack,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 240),
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                  decoration: BoxDecoration(
+                    color: isSelected ? selectedBg : Colors.transparent,
+                    borderRadius: AppRadius.roundedFull,
+                    border: Border.all(
+                      color: isSelected ? selectedBorder : Colors.transparent,
+                      width: 1.0,
+                    ),
+                  ),
+                  child: Icon(
+                    icon,
+                    size: 21,
+                    color: isSelected ? selectedIconColor : unselectedColor,
+                  ),
                 ),
               ),
               const SizedBox(height: 3),
@@ -119,9 +131,20 @@ class NestBottomNavBar extends StatelessWidget {
                 style: AppTypography.labelSmall.copyWith(
                   color: isSelected ? selectedIconColor : unselectedColor,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  fontSize: 10.5,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 2),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 240),
+                width: isSelected ? 4.0 : 0.0,
+                height: 4.0,
+                decoration: BoxDecoration(
+                  color: isSelected ? selectedIconColor : Colors.transparent,
+                  shape: BoxShape.circle,
+                ),
               ),
             ],
           ),

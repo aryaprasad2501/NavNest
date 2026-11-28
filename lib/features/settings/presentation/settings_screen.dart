@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/services/apk_update_service.dart';
 import '../../../core/services/auth_service.dart';
+import '../../../core/services/demo_mode_service.dart';
 import '../../../core/services/theme_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -344,6 +345,160 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  void _confirmEnterDemoMode() {
+    final demoService = Provider.of<DemoModeService>(context, listen: false);
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Row(
+          children: const [
+            Icon(Icons.science_rounded, color: Color(0xFFD97706)),
+            SizedBox(width: 8),
+            Text('Explore Demo Mode?'),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            Text(
+              'This will load a complete, pre-populated demonstration state across NavNest:\n\n'
+              '• 30 NavBloom trees across all 5 growth stages\n'
+              '• Realistic CBSE Class 10 Board 2027 progress\n'
+              '• Study sessions, stats, streaks & planner tasks\n'
+              '• Sample partner in Shared Space ("Ananya ✨")\n'
+              '• App Blocker demonstration\n\n'
+              'Your genuine data is 100% isolated and safe in your private database. You can return to your real records anytime.',
+              style: TextStyle(fontSize: 13, height: 1.4),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: const Color(0xFFD97706)),
+            onPressed: () async {
+              Navigator.pop(ctx);
+              await demoService.enterDemoMode(context);
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Demo mode activated: Exploring sample grove & records.'),
+                    backgroundColor: Color(0xFFD97706),
+                  ),
+                );
+              }
+            },
+            child: const Text('Explore Demo Data'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmExitDemoMode() {
+    final demoService = Provider.of<DemoModeService>(context, listen: false);
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Row(
+          children: const [
+            Icon(Icons.assignment_return_rounded, color: AppColors.safeGreen),
+            SizedBox(width: 8),
+            Text('Exit Demo Mode?'),
+          ],
+        ),
+        content: const Text(
+          'This will return you to your genuine personal study records, trees, and progress.\n\nAll demo records will be unloaded immediately.',
+          style: TextStyle(fontSize: 13, height: 1.4),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Stay in Demo'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.safeGreen),
+            onPressed: () async {
+              Navigator.pop(ctx);
+              await demoService.exitDemoMode(context);
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Restored to your genuine personal data.'),
+                    backgroundColor: AppColors.safeGreen,
+                  ),
+                );
+              }
+            },
+            child: const Text('Exit Demo & Return to My Data'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmResetMyData() {
+    final demoService = Provider.of<DemoModeService>(context, listen: false);
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Row(
+          children: const [
+            Icon(Icons.warning_amber_rounded, color: AppColors.urgentRed),
+            SizedBox(width: 8),
+            Text('Reset My Data?'),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            Text(
+              '⚠️ WARNING: Permanent Destructive Action\n\n'
+              'This will completely reset all your personal records:\n'
+              '• Deletes all your planted trees\n'
+              '• Clears completed study sessions & history\n'
+              '• Resets syllabus progress to NOT STARTED\n'
+              '• Clears planner tasks\n'
+              '• Resets streak, XP and coins to 0\n\n'
+              'This action CANNOT be undone.',
+              style: TextStyle(fontSize: 13, height: 1.4),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.urgentRed),
+            onPressed: () async {
+              Navigator.pop(ctx);
+              await demoService.resetProductionData(context);
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Your account and forest have been reset to a clean slate.'),
+                    backgroundColor: AppColors.urgentRed,
+                  ),
+                );
+              }
+            },
+            child: const Text('Reset All My Data'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _showCheckForUpdatesFlow() async {
     // 1. Show checking indicator
     showDialog(
@@ -585,15 +740,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: const Color(0xFF1E88E5)),
-            onPressed: () {
+            onPressed: () async {
               Navigator.pop(ctx);
+              final launched = await _updateService.installDownloadedApk();
               _updateService.reset();
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Update verified & installed successfully! Local database preserved.'),
-                  backgroundColor: AppColors.deepForest,
-                ),
-              );
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(launched
+                        ? 'Launching Android Package Installer...'
+                        : 'Update package verified. Android Package Installer requested.'),
+                    backgroundColor: AppColors.deepForest,
+                  ),
+                );
+              }
             },
             child: const Text('INSTALL'),
           ),
@@ -606,6 +766,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final themeService = Provider.of<ThemeService>(context, listen: true);
     final forest = context.watch<ForestProvider>();
+    final demoService = context.watch<DemoModeService>();
     AuthService? authService;
     try {
       authService = context.watch<AuthService>();
@@ -709,8 +870,54 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           const SizedBox(height: AppSpacing.l),
 
-          // In-App Update Workflow Tile (Requirements Section 3)
-          _buildSectionHeader('In-App Updater & Device', isDark),
+          // Settings & Diagnostics (Requirements Part B & C)
+          _buildSectionHeader('Settings & Diagnostics', isDark),
+          if (!demoService.isDemoMode) ...[
+            _buildSettingsTile(
+              icon: Icons.science_outlined,
+              title: 'Explore Demo Data',
+              subtitle: 'Load sample grove, 30+ trees, syllabus progress & stats',
+              badge: 'Opt-in Demo',
+              iconColor: const Color(0xFFD97706),
+              titleColor: const Color(0xFFD97706),
+              onTap: _confirmEnterDemoMode,
+              isDark: isDark,
+            ),
+            _buildSettingsTile(
+              icon: Icons.delete_forever_rounded,
+              title: 'Reset My Data',
+              subtitle: 'Wipe personal study records to return to empty clean slate',
+              iconColor: AppColors.urgentRed,
+              titleColor: AppColors.urgentRed,
+              onTap: _confirmResetMyData,
+              isDark: isDark,
+            ),
+          ] else ...[
+            _buildSettingsTile(
+              icon: Icons.assignment_return_rounded,
+              title: 'Exit Demo & Return to My Data',
+              subtitle: 'Restores your genuine personal records. Demo data is discarded',
+              badge: 'Active Demo',
+              iconColor: AppColors.safeGreen,
+              titleColor: AppColors.safeGreen,
+              onTap: _confirmExitDemoMode,
+              isDark: isDark,
+            ),
+            _buildSettingsTile(
+              icon: Icons.restart_alt_rounded,
+              title: 'Reset Demo Data',
+              subtitle: 'Reset sample grove back to default demonstration state',
+              onTap: () async {
+                await demoService.resetDemoMode(context);
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Demo sample grove reset.')),
+                  );
+                }
+              },
+              isDark: isDark,
+            ),
+          ],
           _buildSettingsTile(
             icon: Icons.system_update_rounded,
             title: 'Check for Updates',
@@ -774,7 +981,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Flexible(
                       child: Text(
                         name,
-                        style: AppTypography.titleMedium,
+                        style: AppTypography.titleMedium.copyWith(
+                          color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                          fontWeight: FontWeight.w700,
+                        ),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -787,14 +997,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   email?.isNotEmpty == true
                       ? '$email • CBSE 2027'
                       : 'CBSE Class 10th Board 2027 • $targetMins m target',
-                  style: AppTypography.bodySmall,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: isDark ? AppColors.darkTextMuted : AppColors.textMuted,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.edit_outlined, color: AppColors.deepForest),
+            icon: Icon(Icons.edit_outlined, color: isDark ? AppColors.sageLight : AppColors.deepForest),
             onPressed: _showEditProfileDialog,
             tooltip: 'Edit Profile',
           ),
@@ -833,7 +1045,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Expanded(
                 child: Text(
                   'Google Account & Cloud Backup',
-                  style: AppTypography.titleMedium.copyWith(fontWeight: FontWeight.bold),
+                  style: AppTypography.titleMedium.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                  ),
                 ),
               ),
               if (isLinked)
@@ -912,7 +1127,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     children: [
                       Text(
                         name,
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                        ),
                       ),
                       Text(
                         email,
@@ -1002,6 +1221,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     Widget? trailing,
     required VoidCallback onTap,
     required bool isDark,
+    Color? titleColor,
+    Color? iconColor,
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -1014,14 +1235,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: isDark ? AppColors.darkElevated : AppColors.sageTint,
+            color: iconColor != null
+                ? iconColor.withValues(alpha: 0.12)
+                : (isDark ? AppColors.darkElevated : AppColors.sageTint),
             borderRadius: AppRadius.roundedM,
           ),
-          child: Icon(icon, color: AppColors.deepForest, size: 20),
+          child: Icon(
+            icon,
+            color: iconColor ?? (isDark ? AppColors.sageLight : AppColors.deepForest),
+            size: 20,
+          ),
         ),
         title: Row(
           children: [
-            Expanded(child: Text(title, style: AppTypography.titleSmall)),
+            Expanded(
+              child: Text(
+                title,
+                style: AppTypography.titleSmall.copyWith(
+                  color: titleColor ?? (isDark ? AppColors.darkTextPrimary : AppColors.textPrimary),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
             if (badge != null)
               NestBadge(label: badge, variant: NestBadgeVariant.forest, isDense: true),
           ],
@@ -1033,7 +1268,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             color: isDark ? AppColors.darkTextMuted : AppColors.textMuted,
           ),
         ),
-        trailing: trailing ?? const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
+        trailing: trailing ?? Icon(Icons.chevron_right_rounded, color: isDark ? AppColors.darkTextMuted : AppColors.textMuted),
         onTap: onTap,
       ),
     );

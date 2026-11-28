@@ -78,3 +78,44 @@ class AppColors {
   static const Color borderStrong = Color(0xFFD4CEC0);
   static const Color divider = Color(0xFFECE7DA);
 }
+
+/// Cohesive gradients for premium glass cards, hero banners, and atmospheric portals
+class AppGradients {
+  AppGradients._();
+
+  static const LinearGradient forestAura = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF1E4331), Color(0xFF0D1D14)],
+  );
+
+  static const LinearGradient radiantEmerald = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF2ECC71), Color(0xFF1A6B44)],
+  );
+
+  static const LinearGradient goldenHarvest = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFFF59E0B), Color(0xFFD97706)],
+  );
+
+  static const LinearGradient magicalPortal = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF08120B), Color(0xFF12281C), Color(0xFF060F09)],
+  );
+
+  static const LinearGradient glassSurfaceDark = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0x332D6A4F), Color(0x1A13251B)],
+  );
+
+  static const LinearGradient heroCardGlow = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF183827), Color(0xFF10241A)],
+  );
+}
